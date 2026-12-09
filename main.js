@@ -161,9 +161,18 @@
   if (cal) {
     var today = new Date().toISOString().slice(0, 10);
     var next = TERMINE.filter(function (t) { return t.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var list = next.length ? next : SAISON.feste;
+    var TYP = { esaf: "Eidgenössisches", berg: "Bergkranzfest", tv: "Teilverbandsfest", kant: "Kantonales" };
+    var saison = SAISON;
+    if (window.ML_RESULTATE && window.ML_RESULTATE.length) {
+      var j0 = window.ML_RESULTATE[0];
+      saison = { jahr: String(j0.jahr), feste: j0.feste.filter(function (f) { return f[3] || /^1[a-z]?$/.test(f[2]); }).map(function (f) {
+        var d = f[0].split(".");
+        return { date: d[2] + "-" + d[1] + "-" + d[0], name: f[1], place: TYP[f[4]] || "Schwinget", rank: f[2], kranz: f[3], note: /^1[a-z]?$/.test(f[2]) ? "Festsieg" : "" };
+      }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }) };
+    }
+    var list = next.length ? next : saison.feste;
     var note = document.getElementById("kalender-note");
-    if (note) note.textContent = next.length ? "Saison " + next[0].date.slice(0, 4) : "Saison " + SAISON.jahr + " · Die Termine " + (parseInt(SAISON.jahr, 10) + 1) + " folgen";
+    if (note) note.textContent = next.length ? "Saison " + next[0].date.slice(0, 4) : "Saison " + saison.jahr + " · Die Termine " + (parseInt(saison.jahr, 10) + 1) + " folgen";
     list.forEach(function (t) {
       var li = el("li", "m-fest" + (next.length ? " m-fest--next" : ""));
       var p = t.date.split("-");
@@ -276,6 +285,12 @@
   }
 
   // Zahlen hochzählen
+  // Kennzahlen aus resultate.js (Kränze, Kranzfestsiege) automatisch einsetzen
+  if (window.ML_STATS) document.querySelectorAll("[data-stat]").forEach(function (n) {
+    var v = window.ML_STATS[n.getAttribute("data-stat")];
+    if (typeof v === "number") { n.setAttribute("data-count", v); n.textContent = v; }
+  });
+
   function countUp(node) {
     var target = parseInt(node.getAttribute("data-count"), 10);
     if (reduce || !target) return;
@@ -528,6 +543,35 @@
     if (document.readyState === "complete") setTimeout(startVideo, 300);
     else window.addEventListener("load", function () { setTimeout(startVideo, 300); });
   }
+
+  // Seite «Erfolge & Resultate»: Kennzahlen und Tabellen aus resultate.js
+  var erStats = document.getElementById("er-stats"), erYears = document.getElementById("er-years");
+  if (erStats && window.ML_STATS) {
+    [["esaf", "ESAF-Kranz"], ["berg", "Bergkränze"], ["tv", "Teilverbandskränze"], ["siege", "Kranzfestsiege"], ["total", "Kränze total"]].forEach(function (k) {
+      var d = el("div"); d.appendChild(el("dd", "", String(window.ML_STATS[k[0]]))); d.appendChild(el("dt", "", k[1])); erStats.appendChild(d);
+    });
+  }
+  if (erYears && window.ML_RESULTATE) window.ML_RESULTATE.forEach(function (j) {
+    var sec = el("section", "er-year rv");
+    var h = el("div", "er-year__head");
+    h.appendChild(el("h2", "er-year__title", String(j.jahr)));
+    var kr = j.feste.filter(function (f) { return f[3]; }).length;
+    h.appendChild(el("span", "er-year__sum", kr + (kr === 1 ? " Kranz" : " Kränze")));
+    sec.appendChild(h);
+    var tbl = el("table", "er-table");
+    tbl.innerHTML = "<thead><tr><th>Datum</th><th>Anlass</th><th>Rang</th><th><span class=\"sr\">Kranz</span></th></tr></thead>";
+    var tb = el("tbody");
+    if (j.wertung) { var tr0 = el("tr", "er-row--wertung"); tr0.appendChild(el("td", "", String(j.jahr))); tr0.appendChild(el("td", "", j.wertung[0])); tr0.appendChild(el("td", "er-rank", j.wertung[1])); tr0.appendChild(el("td")); tb.appendChild(tr0); }
+    j.feste.slice().sort(function (a, b) { var x = a[0].split(".").reverse().join(""), y = b[0].split(".").reverse().join(""); return x < y ? 1 : -1; }).forEach(function (f) {
+      var tr = el("tr", (f[3] ? "is-kranz" : "") + (/^1[a-z]?$/.test(f[2]) ? " is-win" : ""));
+      tr.appendChild(el("td", "er-date", f[0]));
+      tr.appendChild(el("td", "er-name", f[1]));
+      tr.appendChild(el("td", "er-rank", f[2]));
+      var k = el("td", "er-kranz"); if (f[3]) { k.appendChild(el("span", "er-badge", "Kranz")); } tr.appendChild(k);
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); sec.appendChild(tbl); erYears.appendChild(sec);
+  });
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

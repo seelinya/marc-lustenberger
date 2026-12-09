@@ -64,3 +64,14 @@ Ohne Feed-URL laufen acht Platzhalter-Bilder durch, die auf das Instagram-Profil
 `assets/video/hero.mp4` ist ein Platzhalter-Clip aus emotionalen Totalen mit fliegendem Sägemehl, leichter Handkamera, Lichtreflex und Filmkorn (S/W, 1280×720, ca. 22 s, ~2 MB). Neu rendern: `node tools/hero-video/record.js` (Bilder und Reihenfolge in `tools/hero-video/render.html`).
 Mit echten Videoclips ersetzen: Datei gleich benennen, stumm, ideal 10–20 s, 1280×720, H.264, unter 4 MB.
 Das Video wird erst nach dem Laden der Seite geholt; bis dahin ist `jubel.jpg` zu sehen.
+
+## Erfolge & Resultate aktualisieren
+Alle Resultate stehen in **`resultate.js`** – eine Zeile pro Fest:
+`["26.07.2026", "Brünig-Schwinget", "2d", true, "berg"]` (Datum, Anlass, Rang, Kranz, Typ).
+Neue Saison: oben einen neuen Block `{ jahr: 2027, wertung: null, feste: [ … ] }` einfügen.
+Daraus aktualisieren sich automatisch: die Seite `erfolge.html` (Tabellen + Kennzahlen),
+der Kalender «Sei dabei.» auf der Startseite (letzte Saison, solange keine neuen Termine in `TERMINE` stehen)
+und die Zahlen «Kränze total» / «Kranzfestsiege» im blauen Band.
+
+## Medien
+Die Medienberichte stehen direkt in `medien.html`. Einträge ohne Link sind mit `<!-- TODO: Link ergänzen -->` markiert.
