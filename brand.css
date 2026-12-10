@@ -1542,3 +1542,12 @@ a.md-item:hover { color: var(--blue); }
 @media (hover: none) {
   .m-foot a:hover, .m-foot__col a:hover { color: inherit !important; opacity: 1 !important; }
 }
+/* Mobile-Footer kompakter: Entdecken | Mitmachen nebeneinander, Kontakt darunter */
+@media (max-width: 640px) {
+  .m-foot__top { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 34px 20px !important; }
+  .m-foot__brand { grid-column: 1 / -1; }
+  .m-foot__top > .m-foot__col:last-child { grid-column: 1 / -1; }
+  .m-foot__col { gap: 2px !important; }
+  .m-foot__col h4 { margin-bottom: 8px !important; }
+  .m-foot__col a { min-height: 38px !important; padding: 0 !important; font-size: 15px !important; }
+}
