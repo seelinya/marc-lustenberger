@@ -1507,3 +1507,27 @@ a.md-item:hover { color: var(--blue); }
   .m-wall__logo img[src*="entlebucher-sv"], .m-wall__logo img[src*="lksv"] { max-height: 110px !important; max-width: 110px !important; height: 110px !important; width: auto !important; }
   .m-wall__logo img[src*="kanton-luzern"] { max-width: 150px !important; }
 }
+/* Mobile: Sponsoren untereinander, Titel über die ganze Breite, kleinere Buttons, Formular-Buttons untereinander */
+@media (max-width: 640px) {
+  .m-wall__tier { width: 100%; justify-content: center; }
+  .m-wall__tier::before, .m-wall__tier::after { flex: 1 1 auto; width: auto; }
+  .m-wall, .m-wall--main, .m-wall--co, .m-wallrest .m-wall--rest { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: center !important; gap: 28px !important; }
+  .m-wallrest { grid-template-columns: 1fr !important; }
+  .m-wall__logo { width: 100%; display: flex; justify-content: center; }
+  .m-wall--main .m-wall__logo img { max-width: 210px !important; max-height: 80px !important; }
+  .m-wall--co .m-wall__logo img, .m-wallrest .m-wall--rest .m-wall__logo img { max-width: 170px !important; max-height: 64px !important; height: auto !important; width: auto !important; }
+  .m-wall__logo img[src*="entlebucher-sv"], .m-wall__logo img[src*="lksv"] { max-height: 100px !important; height: 100px !important; }
+  /* Buttons kleiner */
+  .m-btn, .btn { min-height: 44px !important; padding: 0 22px !important; font-size: 11.5px !important; letter-spacing: .12em !important; }
+  /* Formular: Auswahl-Buttons untereinander */
+  .chips { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .chips label, .chips .chip { width: 100% !important; }
+}
+@media (max-width: 640px) { .chips > label > span { display: flex !important; width: 100% !important; justify-content: center; min-height: 46px; align-items: center; } }
+@media (max-width: 640px) {
+  .m-wall--co .m-wall__logo img, .m-wallrest .m-wall--rest .m-wall__logo img { height: 56px !important; max-height: none !important; width: auto !important; max-width: 200px !important; object-fit: contain; }
+  .m-wall--main .m-wall__logo img { height: 70px !important; max-height: none !important; width: auto !important; max-width: 230px !important; object-fit: contain; }
+  .m-wall__logo img[src*="entlebucher-sv"], .m-wall__logo img[src*="lksv"] { height: 96px !important; }
+  .m-wall__logo img[src*="bacher"] { height: 40px !important; }
+}
+@media (max-width: 640px) { .m-wallrest .m-wall--rest .m-wall__logo img[src*="entlebucher-sv"], .m-wallrest .m-wall--rest .m-wall__logo img[src*="lksv"] { height: 96px !important; } }
