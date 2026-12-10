@@ -1426,3 +1426,5 @@ a.md-item:hover { color: var(--blue); }
 .m-sbar .logo-marquee__track img { height: 52px !important; width: auto !important; max-height: none; max-width: 190px; }
 @media (max-width: 560px) { .m-sbar .logo-marquee__track img { height: 38px !important; max-width: 130px; } }
 .m-sbar .logo-marquee__track img[src*="bacher"] { height: 34px !important; } .m-sbar .logo-marquee__track img[src*="kunz"], .m-sbar .logo-marquee__track img[src*="lehn-holz"] { height: 60px !important; }
+/* Fanshop: drei Artikel über die ganze Breite */
+@media (min-width: 901px) { .p3d-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
