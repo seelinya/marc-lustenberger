@@ -1335,3 +1335,6 @@ body { font-weight: 400; }
 a.md-item:hover { color: var(--blue); }
 .md-item--nolink { color: #6B747C; }
 @media (max-width: 760px) { .md-list { grid-template-columns: 1fr; } }
+/* Impressum & Datenschutz: Links beim Hovern dunkler */
+.imp-side a, .imp-text a { transition: color .25s; }
+.imp-side a:hover, .imp-text a:hover { color: #1E2B35; text-decoration: underline; text-underline-offset: 3px; }
