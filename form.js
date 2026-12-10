@@ -1,8 +1,8 @@
 /* Kontakt- und Bestellformular
    Je nach Anliegen erscheinen passende Felder. Bei «Fanartikel bestellen» gibt es einen
    Warenkorb mit Mengen, T-Shirt-Grössen, Lieferart, Zahlung (TWINT oder Rechnung) und
-   einer laufenden Zusammenfassung. Gesendet wird direkt an kontakt@marc-lustenberger.ch (FormSubmit),
-   bei einem Fehler öffnet sich als Rückfall das E-Mail-Programm (mailto). */
+   einer laufenden Zusammenfassung. Gesendet wird direkt an kontakt@marc-lustenberger.ch (FormSubmit);
+   die Besucherin oder der Besucher sieht danach nur die Erfolgsmeldung. */
 (function () {
   "use strict";
 
@@ -296,14 +296,13 @@
       $("done").scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     var fallback = function () {
-      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
-      $("done-mail").textContent = EMAIL;
-      $("done-text").textContent = "An: " + EMAIL + "\nBetreff: " + msg.subject + "\n\n" + msg.body;
-      $("done-link").href = href;
-      showDone(false);
-      window.location.href = href;
+      btn.disabled = false; btn.textContent = label;
+      var e = $("send-err");
+      e.innerHTML = "Das Senden hat leider nicht geklappt. Bitte versuch es nochmals oder schreib uns direkt an <a href=\"mailto:" + EMAIL + "\">" + EMAIL + "</a>.";
+      e.hidden = false;
     };
-    // Direkt an kontakt@marc-lustenberger.ch senden (über FormSubmit), sonst E-Mail-Programm als Rückfall
+    // Direkt an kontakt@marc-lustenberger.ch senden (über FormSubmit)
+    $("send-err").hidden = true;
     btn.disabled = true; btn.textContent = "Wird gesendet …";
     var name = (val("f-first") + " " + val("f-last")).trim();
     fetch("https://formsubmit.co/ajax/" + EMAIL, {
@@ -312,10 +311,9 @@
       body: JSON.stringify({ _subject: msg.subject, _replyto: val("f-mail"), _template: "box", Name: name, "E-Mail": val("f-mail"), Telefon: val("f-phone") || "–", Nachricht: msg.body })
     }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === "true"; }); })
       .then(function (ok) {
-        btn.disabled = false; btn.textContent = label;
-        if (ok) { showDone(true); form.reset(); lines.forEach(function (l) { l.qty = 0; }); renderOrder(); update(); } else fallback();
+        if (ok) { btn.disabled = false; btn.textContent = label; showDone(true); form.reset(); lines.forEach(function (l) { l.qty = 0; }); renderOrder(); update(); } else fallback();
       })
-      .catch(function () { btn.disabled = false; btn.textContent = label; fallback(); });
+      .catch(fallback);
   });
 
   $("done-copy").addEventListener("click", function (e) {

@@ -1454,3 +1454,4 @@ a.md-item:hover { color: var(--blue); }
 @media (max-width: 860px) { .fs-card__visual .ac { height: 72%; } .fs-card__visual .ac--back { left: 40%; top: 14%; } .fs-card__visual .ac--front { left: 6%; top: 8%; } }
 .fs-card__grid > * { min-width: 0; } @media (max-width: 860px) { .fs-card__grid { grid-template-columns: minmax(0, 1fr) !important; } }
 @media (max-width: 860px) { .fs-card__visual { aspect-ratio: auto !important; min-height: 0 !important; height: 360px; width: 100%; } }
+.form__senderr { flex-basis: 100%; margin: 0 0 12px; } .form__senderr a { color: inherit; }
