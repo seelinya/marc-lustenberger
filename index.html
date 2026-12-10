@@ -11,8 +11,8 @@
 <link rel="preload" href="assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/jubel.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=202612101519">
-<link rel="stylesheet" href="brand.css?v=202612101519">
+<link rel="stylesheet" href="styles.css?v=202612101522">
+<link rel="stylesheet" href="brand.css?v=202612101522">
 <!-- @artifact-head-end -->
 </head>
 <body>
@@ -259,6 +259,7 @@
         <label><input type="radio" name="topic" id="t-spons" value="Sponsoring" checked><span>Sponsoring</span></label>
         <label><input type="radio" name="topic" id="t-event" value="Autogrammstunde / Event"><span>Autogrammstunde / Event</span></label>
         <label><input type="radio" name="topic" id="t-fan" value="Fanartikel"><span>Fanartikel bestellen</span></label>
+        <label><input type="radio" name="topic" id="t-club" value="Fanclub"><span>Fanclub beitreten</span></label>
         <label><input type="radio" name="topic" id="t-other" value="Anderes"><span>Anderes</span></label>
       </fieldset>
 
@@ -295,6 +296,15 @@
             <input id="f-place" name="place" type="text" data-req="Autogrammstunde / Event">
             <p class="form__err" data-err="f-place"></p>
           </div>
+        </div>
+      </div>
+
+      <!-- Fanclub -->
+      <div class="form__part" data-for="Fanclub" hidden>
+        <div class="club">
+          <p class="club__title">Werde Teil vom Fanclub</p>
+          <p class="club__text">Gemeinsam gehen wir an die Schwingfeste und feuern Marc an. Inbegriffen ist das jährliche GV-Essen. Nach deiner Anmeldung meldet sich Pascal, unser Präsident, persönlich bei dir und heisst dich willkommen.</p>
+          <p class="club__price"><span>Mitgliederbeitrag</span><strong>CHF 50.–</strong></p>
         </div>
       </div>
 
@@ -373,6 +383,30 @@
           <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="079 123 45 67">
           <p class="form__err" data-err="f-phone"></p>
         </div>
+      </div>
+      <div class="club-extra" id="club-extra" hidden>
+          <div class="form__row">
+            <label for="f-cstreet">Strasse und Nr. *</label>
+            <input id="f-cstreet" name="cstreet" type="text" autocomplete="street-address" data-req="Fanclub">
+            <p class="form__err" data-err="f-cstreet"></p>
+          </div>
+          <div class="form__zip">
+            <div class="form__row">
+              <label for="f-czip">PLZ *</label>
+              <input id="f-czip" name="czip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" data-req="Fanclub">
+              <p class="form__err" data-err="f-czip"></p>
+            </div>
+            <div class="form__row">
+              <label for="f-ccity">Ort *</label>
+              <input id="f-ccity" name="ccity" type="text" autocomplete="address-level2" data-req="Fanclub">
+              <p class="form__err" data-err="f-ccity"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <label for="f-birth">Geburtsdatum *</label>
+            <input id="f-birth" name="birth" type="date" autocomplete="bday" data-req="Fanclub">
+            <p class="form__err" data-err="f-birth"></p>
+          </div>
       </div>
       <div class="form__row">
         <label for="f-msg" id="msg-label">Deine Nachricht *</label>
@@ -455,8 +489,8 @@
 </footer>
 
 <!-- @artifact-body-end -->
-<script src="resultate.js?v=202612101519" defer></script>
-<script src="main.js?v=202612101519" defer></script>
-<script src="form.js?v=202612101519" defer></script>
+<script src="resultate.js?v=202612101522" defer></script>
+<script src="main.js?v=202612101522" defer></script>
+<script src="form.js?v=202612101522" defer></script>
 </body>
 </html>

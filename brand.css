@@ -1642,3 +1642,10 @@ a.md-item:hover { color: var(--blue); }
   .m-thanks .m-wallrest .m-wall__logo img { max-height: 52px !important; }
   .m-thanks .m-wallrest .m-wall__logo img[src*="entlebucher-sv"], .m-thanks .m-wallrest .m-wall__logo img[src*="lksv"] { max-height: 72px !important; }
 }
+/* Fanclub-Anmeldung */
+.club { margin: 0 0 20px; padding: 20px 22px; border-radius: 14px; background: var(--blue); color: #fff; }
+.club__title { margin: 0 0 8px; font-weight: 900; font-size: 17px; text-transform: uppercase; letter-spacing: .02em; }
+.club__text { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.9); }
+.club__price { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); }
+.club__price span { font-weight: 900; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #C9D6E0; }
+.club__price strong { font-weight: 900; font-size: 22px; }

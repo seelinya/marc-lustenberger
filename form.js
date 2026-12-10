@@ -149,10 +149,12 @@
     var twint = order && payment() === "TWINT";
     $("phone-req").hidden = !twint;
     $("phone-opt").hidden = twint;
-    $("msg-label").textContent = order ? "Bemerkungen (optional)" : "Deine Nachricht *";
+    var club = t === "Fanclub";
+    if ($("club-extra")) $("club-extra").hidden = !club;
+    $("msg-label").textContent = order || club ? "Bemerkungen (optional)" : "Deine Nachricht *";
     $("f-msg").placeholder = order ? "z. B. Abholtermin oder Wunsch zur Lieferung" : "";
     var total = order ? renderSummary() : 0;
-    $("submit").textContent = order ? (total ? "Bestellung senden · " + chf(total) : "Bestellung senden") : "Anfrage senden";
+    $("submit").textContent = order ? (total ? "Bestellung senden · " + chf(total) : "Bestellung senden") : club ? "Fanclub beitreten" : "Anfrage senden";
   }
 
   form.addEventListener("change", function (e) {
@@ -236,7 +238,8 @@
     var digits = val("f-phone").replace(/\D/g, "");
     if (t === "Fanartikel" && payment() === "TWINT") need("f-phone", "Für TWINT brauchen wir deine Handynummer.", digits.length >= 9);
     else if (val("f-phone") && digits.length < 9) need("f-phone", "Diese Nummer scheint unvollständig.", false);
-    if (t !== "Fanartikel") need("f-msg", "Bitte schreib uns kurz, worum es geht.");
+    if (t === "Fanclub" && val("f-czip")) need("f-czip", "Bitte eine gültige PLZ angeben (4 Ziffern).", /^\d{4}$/.test(val("f-czip")));
+    if (t !== "Fanartikel" && t !== "Fanclub") need("f-msg", "Bitte schreib uns kurz, worum es geht.");
     need("f-consent", "Bitte bestätigen.", $("f-consent").checked);
     return errs;
   }
@@ -268,10 +271,14 @@
       subject = "Anfrage Autogrammstunde / Event – " + val("f-occasion");
       L.push("Anfrage Autogrammstunde / Event", "", "Anlass: " + val("f-occasion"), "Ort: " + val("f-place"));
       if (val("f-date")) L.push("Datum: " + val("f-date").split("-").reverse().join("."));
+    } else if (t === "Fanclub") {
+      subject = "Fanclub-Beitritt – " + name;
+      L.push("Anmeldung Fanclub", "", "Name: " + name, "Adresse: " + val("f-cstreet") + ", " + val("f-czip") + " " + val("f-ccity"),
+        "Geburtsdatum: " + val("f-birth").split("-").reverse().join("."), "Mitgliederbeitrag: CHF 50.–");
     } else {
       subject = "Anfrage – " + name;
     }
-    if (val("f-msg")) L.push("", (t === "Fanartikel" ? "Bemerkungen: " : "") + val("f-msg"));
+    if (val("f-msg")) L.push("", (t === "Fanartikel" || t === "Fanclub" ? "Bemerkungen: " : "") + val("f-msg"));
     L.push("", "—", name, val("f-mail"));
     if (val("f-phone")) L.push(val("f-phone"));
     return { subject: subject, body: L.join("\n") };
@@ -289,6 +296,9 @@
     var btn = $("submit"), label = btn.textContent;
     var showDone = function (ok) {
       $("done-title").textContent = ok ? (isOrder() ? "Bestellung gesendet" : "Anfrage gesendet") : (isOrder() ? "Bestellung bereit" : "Anfrage bereit");
+      var clubDone = topic() === "Fanclub";
+      if (ok && clubDone) $("done-title").textContent = "Willkommen im Fanclub!";
+      $("done-ok").textContent = clubDone ? "Danke für deine Anmeldung! Pascal, unser Präsident, meldet sich in den nächsten Tagen persönlich bei dir." : "Danke! Deine Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich bei dir.";
       $("done-ok").hidden = !ok;
       $("done-fallback").hidden = ok;
       $("done").hidden = false;
