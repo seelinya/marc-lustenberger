@@ -1481,3 +1481,5 @@ a.md-item:hover { color: var(--blue); }
 .m-hero .hero__img { object-position: 42% 40% !important; }
 .m-ig__item img[src*="ig-18"] { object-position: 50% 100% !important; }
 .m-ig__item img[src*="ig-25"] { object-position: 50% 80% !important; } .m-ig__item img[src*="ig-34"] { object-position: 50% 70% !important; }
+.m-ig__item img[src*="ig-14"] { transform-origin: 45% 100%; transform: scale(1.25); }
+.m-ig__item a:hover img[src*="ig-14"], .m-ig__item a:focus-visible img[src*="ig-14"] { transform: scale(1.3); }
