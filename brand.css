@@ -1456,3 +1456,6 @@ a.md-item:hover { color: var(--blue); }
 @media (max-width: 860px) { .fs-card__visual { aspect-ratio: auto !important; min-height: 0 !important; height: 360px; width: 100%; } }
 .form__senderr { flex-basis: 100%; margin: 0 0 12px; } .form__senderr a { color: inherit; }
 .sp-tiles img[src*="give-"] { object-position: 50% 22%; }
+/* Echte Unterschrift */
+.m-sign { transform: none !important; font-size: 0 !important; line-height: 0 !important; margin-top: 26px; }
+.m-sign img { display: block; width: clamp(170px, 16vw, 240px); height: auto; }
