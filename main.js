@@ -587,13 +587,18 @@
       if (si < HERO_SW.length) HERO.push(HERO_SW[si++]);
       if (HERO_SW.length - si > HERO_FAN.length - fi + 1 && si < HERO_SW.length) HERO.push(HERO_SW[si++]);
     }
+    // Sponsoring-Seite: eigene Bilder (bereits schwarz/weiss), feste Reihenfolge
+    if (hs.getAttribute("data-set") === "sponsoring") HERO = [
+      ["hero-sp/s-01.jpg", "62% 30%", "86% 30%"], ["hero-sp/s-03.jpg", "55% 25%", "56% 25%"], ["hero-sp/s-02.jpg", "62% 35%", "72% 35%"], ["hero-sp/s-04.jpg", "55% 40%"],
+      ["hero-sp/s-06.jpg", "50% 40%", "52% 40%"], ["hero-sp/s-05.jpg", "55% 35%"], ["hero-sp/s-07.jpg", "50% 30%"]
+    ];
     var layers = [el("img", "m-hero__slide"), el("img", "m-hero__slide")];
     layers.forEach(function (im) { im.alt = ""; im.decoding = "async"; hs.appendChild(im); });
     var hIdx = 0, hCur = 0, hTimer = null, hVisible = true;
     var showSlide = function () {
       var item = HERO[hIdx % HERO.length], next = layers[1 - hCur];
       var swap = function () {
-        next.style.objectPosition = item[1];
+        next.style.objectPosition = (item[2] && window.innerWidth < 700) ? item[2] : item[1];
         next.classList.remove("is-kb"); void next.offsetWidth;
         requestAnimationFrame(function () {
           next.classList.add("is-kb", "is-on");

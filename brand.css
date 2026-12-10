@@ -1486,3 +1486,5 @@ a.md-item:hover { color: var(--blue); }
 /* Startseite etwas dunkler, Sponsoring-Header schwarz/weiss */
 .m-hero:not(.sp-hero) .m-hero__shade { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.26); }
 .sp-hero .hero__img { filter: grayscale(1) contrast(1.08) brightness(.82) !important; }
+.sp-hero .hero__img { object-position: 62% 30% !important; } .sp-hero .m-hero__shade { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.18); }
+@media (max-width: 699px) { .sp-hero .hero__img { object-position: 86% 30% !important; } }
