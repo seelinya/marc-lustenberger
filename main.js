@@ -456,7 +456,34 @@
         var l = c.querySelector("a"); if (l) l.tabIndex = -1;
         igBox.appendChild(c);
       });
-      igBox.classList.add("is-ready");
+      igBox.classList.add("is-ready", "is-js");
+      // Läuft von selbst, lässt sich aber jederzeit von Hand scrollen, wischen oder ziehen
+      var run = igBox.parentElement, half = 0, pauseUntil = 0, hover = false, pos = 0;
+      var measure = function () { half = igBox.scrollWidth / 2; };
+      measure(); window.addEventListener("resize", measure);
+      var hold = function (ms) { pauseUntil = performance.now() + (ms || 2500); };
+      ["wheel", "touchstart", "touchmove", "keydown"].forEach(function (ev) { run.addEventListener(ev, function () { hold(); }, { passive: true }); });
+      run.addEventListener("mouseenter", function () { hover = true; });
+      run.addEventListener("mouseleave", function () { hover = false; });
+      var drag = null;
+      run.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; drag = { x: e.clientX, s: run.scrollLeft, moved: false }; hold(); });
+      window.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; run.scrollLeft = drag.s - dx; hold(); });
+      window.addEventListener("pointerup", function () { if (drag && drag.moved) { run.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true }); } drag = null; });
+      run.addEventListener("scroll", function () {
+        if (!half) return;
+        if (run.scrollLeft >= half) run.scrollLeft -= half;
+        else if (run.scrollLeft <= 0) run.scrollLeft += half;
+        pos = run.scrollLeft;
+      }, { passive: true });
+      if (!reduce) {
+        var last = performance.now();
+        var tick = function (now) {
+          var dt = Math.min(now - last, 50); last = now;
+          if (!hover && !drag && now > pauseUntil && half) { pos += dt * 0.035; if (pos >= half) pos -= half; run.scrollLeft = pos; }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
     };
     var igFallback = function () {
       igBox.innerHTML = "";

@@ -1373,3 +1373,9 @@ a.md-item:hover { color: var(--blue); }
 .m-sbar .logo-marquee__track a:hover img, .m-sbar .logo-marquee__track img:hover, .m-wall__logo:hover img { filter: none !important; opacity: 1 !important; }
 .m-ig-run__track.is-ready { animation-duration: 140s; }
 @media (min-width: 901px) { .m-wall--main .m-wall__logo img { max-height: 96px !important; max-width: 320px !important; } .m-wall--co .m-wall__logo img { max-height: 62px !important; } }
+/* Einblicke: von Hand scrollbar (Trackpad, Wischen, Ziehen), läuft sonst von selbst */
+.m-ig-run__track.is-js { animation: none !important; }
+.m-ig-run { overflow-x: auto !important; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.m-ig-run::-webkit-scrollbar { display: none; }
+.m-ig-run:active { cursor: grabbing; }
+.m-ig-run img { -webkit-user-drag: none; user-select: none; }
