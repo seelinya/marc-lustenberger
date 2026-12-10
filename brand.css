@@ -766,7 +766,7 @@ body { font-weight: 400; }
 
 /* Hero: Lichtschein folgt der Maus */
 .m-spot { position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(600px circle at var(--mx, 65%) var(--my, 40%), rgba(79,107,127,.38), rgba(79,107,127,.1) 40%, transparent 70%); }
+  background: radial-gradient(600px circle at var(--mx, 65%) var(--my, 40%), rgba(40,58,72,.5), rgba(40,58,72,.16) 40%, transparent 70%); }
 .m-hero__content { z-index: 1; }
 
 /* Ankommen: Foto blendet weich ein und zoomt leicht zurück, Text folgt */
@@ -1049,7 +1049,7 @@ body { font-weight: 400; }
 /* Keine wandernden Farbflecken mehr – nur ein weicher Lichtschein unter der Maus */
 .m-aura { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); opacity: 0; transition: opacity .6s var(--smooth, ease); }
 .m-aura i, .m-aura::after { display: none !important; }
-.m-aura::before { content: ""; position: absolute; inset: 0; background: radial-gradient(520px circle at var(--ax, 50%) var(--ay, 50%), rgba(79,107,127,.10), transparent 70%); }
+.m-aura::before { content: ""; position: absolute; inset: 0; background: radial-gradient(520px circle at var(--ax, 50%) var(--ay, 50%), rgba(79,107,127,.2), transparent 70%); }
 .m-facts .m-aura::before, .m-life .m-aura::before, .m-band .m-aura::before, .sp-cta .m-aura::before { background: radial-gradient(520px circle at var(--ax, 50%) var(--ay, 50%), rgba(255,255,255,.12), transparent 70%); }
 @media (hover: hover) and (pointer: fine) { .has-aura:hover > .m-aura { opacity: 1; } }
 
