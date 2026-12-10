@@ -16,20 +16,20 @@
       { name: "Lehner Versand", url: "https://www.lehner-versand.ch/", logo: "lehner.png" }
     ]},
     { tier: "Co-Sponsoren", items: [
-      { name: "Bucher Hasle", url: "https://www.bucher-hasle.ch/", logo: "bucher.png" },
+      { name: "Bucher Hasle", url: "https://www.bucher-hasle.ch/", logo: "bucher.svg" },
       { name: "Kia Bucher Hasle", url: "https://www.bucher-hasle.ch/", logo: "kia-bucher.png" },
       { name: "Lehn Brennholz Service Entlebuch", logo: "lehn-holz.png" },
       { name: "Kunz Sportshop Willisau", url: "https://www.kunzsport.ch/", logo: "kunz.png" },
-      { name: "Bacher", url: "https://www.bacher.swiss/", logo: "bacher.png" },
-      { name: "Transport AG Entlebuch", url: "https://www.transentlebuch.ch/", logo: "transport-entlebuch.png" }
+      { name: "Bacher", url: "https://www.bacher.swiss/", logo: "bacher.svg" },
+      { name: "Transport AG Entlebuch", url: "https://www.transentlebuch.ch/", logo: "transport-entlebuch.svg" }
     ]},
     { tier: "Ausrüster", items: [
       { name: "Syform Advanced Nutrition", logo: "syform.png" },
       { name: "Kunz Sportshop Willisau", url: "https://www.kunzsport.ch/", logo: "kunz.png" },
-      { name: "Alltex – bestickt.ch, bedruckt.ch", url: "https://www.bestickt.ch/", logo: "alltex.png" }
+      { name: "Alltex – bestickt.ch, bedruckt.ch", url: "https://www.bestickt.ch/", logo: "alltex.svg" }
     ]},
     { tier: "Partner", items: [
-      { name: "MedX Athletics", logo: "medx.png" },
+      { name: "MedX Athletics", logo: "medx.svg" },
       { name: "die Mobiliar, Generalagentur Willisau-Entlebuch", url: "https://www.mobiliar.ch/", logo: "mobiliar.png" }
     ]},
     { tier: "Begleiter", items: [
