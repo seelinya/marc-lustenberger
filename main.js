@@ -13,34 +13,34 @@
   var SPONSORS = [
     { tier: "Hauptsponsoren", main: true, items: [
       { name: "Convicta Treuhand AG", logo: "convicta.png" },
-      { name: "Lehner Versand", logo: "lehner.png" }
+      { name: "Lehner Versand", url: "https://www.lehner-versand.ch/", logo: "lehner.png" }
     ]},
     { tier: "Co-Sponsoren", items: [
-      { name: "Bucher Hasle", logo: "bucher.png" },
-      { name: "Kia Bucher Hasle", logo: "kia-bucher.png" },
+      { name: "Bucher Hasle", url: "https://www.bucher-hasle.ch/", logo: "bucher.png" },
+      { name: "Kia Bucher Hasle", url: "https://www.bucher-hasle.ch/", logo: "kia-bucher.png" },
       { name: "Lehn Brennholz Service Entlebuch", logo: "lehn-holz.png" },
-      { name: "Kunz Sportshop Willisau", logo: "kunz.png" },
-      { name: "Bacher", logo: "bacher.png" },
-      { name: "Transport AG Entlebuch", logo: "transport-entlebuch.png" }
+      { name: "Kunz Sportshop Willisau", url: "https://www.kunzsport.ch/", logo: "kunz.png" },
+      { name: "Bacher", url: "https://www.bacher.swiss/", logo: "bacher.png" },
+      { name: "Transport AG Entlebuch", url: "https://www.transentlebuch.ch/", logo: "transport-entlebuch.png" }
     ]},
     { tier: "Ausrüster", items: [
       { name: "Syform Advanced Nutrition", logo: "syform.png" },
-      { name: "Kunz Sportshop Willisau", logo: "kunz.png" },
-      { name: "Alltex – bestickt.ch, bedruckt.ch", logo: "alltex.png" }
+      { name: "Kunz Sportshop Willisau", url: "https://www.kunzsport.ch/", logo: "kunz.png" },
+      { name: "Alltex – bestickt.ch, bedruckt.ch", url: "https://www.bestickt.ch/", logo: "alltex.png" }
     ]},
     { tier: "Partner", items: [
       { name: "MedX Athletics", logo: "medx.png" },
-      { name: "die Mobiliar, Generalagentur Willisau-Entlebuch", logo: "mobiliar.png" }
+      { name: "die Mobiliar, Generalagentur Willisau-Entlebuch", url: "https://www.mobiliar.ch/", logo: "mobiliar.png" }
     ]},
     { tier: "Begleiter", items: [
-      { name: "Kanton Luzern", logo: "kanton-luzern.png" },
-      { name: "Spitzensport Schweizer Armee", logo: "spitzensport-armee.png" },
+      { name: "Kanton Luzern", url: "https://www.lu.ch/", logo: "kanton-luzern.png" },
+      { name: "Spitzensport Schweizer Armee", url: "https://www.vtg.admin.ch/de/spitzensport", logo: "spitzensport-armee.png" },
       { name: "In & Out Cross Athletics", logo: "cross-athletics.png" }
     ]},
     { tier: "Verbände", items: [
-      { name: "Innerschweizer Schwingerverband", logo: "isv.png" },
-      { name: "Entlebucher Schwingerverband", logo: "entlebucher-sv.png" },
-      { name: "Luzerner Kantonaler Schwingerverband", logo: "lksv.png" }
+      { name: "Innerschweizer Schwingerverband", url: "https://isv.esv.ch/", logo: "isv.png" },
+      { name: "Entlebucher Schwingerverband", url: "https://entlebucher-schwingerverband.ch/", logo: "entlebucher-sv.png" },
+      { name: "Luzerner Kantonaler Schwingerverband", url: "https://www.lk-sv.ch/", logo: "lksv.png" }
     ]}
   ];
 
@@ -279,7 +279,9 @@
     var onlyTop = marquee.hasAttribute("data-top"); // nur Haupt- und Co-Sponsoren
     SPONSORS.filter(function (g) { return !onlyTop || g.main || g.tier === "Co-Sponsoren"; }).forEach(function (g) { g.items.forEach(function (s) {
       if (seen[s.logo]) return; seen[s.logo] = true;
-      var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = ""; marquee.appendChild(img);
+      var img = el("img"); img.src = "assets/logos/" + s.logo; img.alt = s.name;
+      if (s.url) { var a = el("a"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.title = s.name; a.appendChild(img); marquee.appendChild(a); }
+      else marquee.appendChild(img);
     }); });
     marquee.innerHTML += marquee.innerHTML;
   }

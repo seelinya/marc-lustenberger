@@ -1367,3 +1367,7 @@ a.md-item:hover { color: var(--blue); }
   .m-wall--co { flex-wrap: nowrap; gap: clamp(24px, 3.4vw, 56px); }
   .m-wall--co .m-wall__logo img { width: clamp(110px, 10.5vw, 165px); max-height: 74px !important; }
 }
+/* Logos: Originale in Graustufen, beim Hovern in Originalfarben */
+.m-sbar .logo-marquee__track a { display: block; flex: none; line-height: 0; }
+.m-sbar .logo-marquee__track img, .m-wall__logo img { filter: grayscale(1) contrast(1.2) !important; opacity: .85 !important; }
+.m-sbar .logo-marquee__track a:hover img, .m-sbar .logo-marquee__track img:hover, .m-wall__logo:hover img { filter: none !important; opacity: 1 !important; }
