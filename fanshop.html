@@ -250,12 +250,15 @@
 
       <div class="done" id="done" hidden tabindex="-1">
         <p class="done__title" id="done-title">Fast geschafft</p>
-        <p class="done__text">Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht an <strong id="done-mail"></strong>. Du musst sie dort nur noch absenden.</p>
+        <p class="done__text" id="done-ok" hidden>Danke! Deine Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich bei dir.</p>
+        <div id="done-fallback">
+        <p class="done__text">Die Nachricht konnte nicht direkt gesendet werden. Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht an <strong id="done-mail"></strong>. Du musst sie dort nur noch absenden.</p>
         <p class="done__text">Falls sich nichts öffnet, kopiere die Nachricht und sende sie selbst:</p>
         <pre class="done__pre" id="done-text"></pre>
         <div class="done__actions">
           <button type="button" class="btn btn--blue" id="done-copy">Nachricht kopieren</button>
           <a class="done__link" id="done-link" href="#">E-Mail nochmals öffnen</a>
+        </div>
         </div>
       </div>
     </form>

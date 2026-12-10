@@ -285,15 +285,36 @@
       return;
     }
     var msg = compose();
-    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
-    $("done-title").textContent = isOrder() ? "Bestellung bereit" : "Anfrage bereit";
-    $("done-mail").textContent = EMAIL;
-    $("done-text").textContent = "An: " + EMAIL + "\nBetreff: " + msg.subject + "\n\n" + msg.body;
-    $("done-link").href = href;
-    $("done").hidden = false;
-    $("done").focus({ preventScroll: true });
-    $("done").scrollIntoView({ block: "nearest", behavior: "smooth" });
-    window.location.href = href;
+    var btn = $("submit"), label = btn.textContent;
+    var showDone = function (ok) {
+      $("done-title").textContent = ok ? (isOrder() ? "Bestellung gesendet" : "Anfrage gesendet") : (isOrder() ? "Bestellung bereit" : "Anfrage bereit");
+      $("done-ok").hidden = !ok;
+      $("done-fallback").hidden = ok;
+      $("done").hidden = false;
+      $("done").focus({ preventScroll: true });
+      $("done").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    var fallback = function () {
+      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(msg.subject) + "&body=" + encodeURIComponent(msg.body);
+      $("done-mail").textContent = EMAIL;
+      $("done-text").textContent = "An: " + EMAIL + "\nBetreff: " + msg.subject + "\n\n" + msg.body;
+      $("done-link").href = href;
+      showDone(false);
+      window.location.href = href;
+    };
+    // Direkt an kontakt@marc-lustenberger.ch senden (über FormSubmit), sonst E-Mail-Programm als Rückfall
+    btn.disabled = true; btn.textContent = "Wird gesendet …";
+    var name = (val("f-first") + " " + val("f-last")).trim();
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: msg.subject, _replyto: val("f-mail"), _template: "box", Name: name, "E-Mail": val("f-mail"), Telefon: val("f-phone") || "–", Nachricht: msg.body })
+    }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === "true"; }); })
+      .then(function (ok) {
+        btn.disabled = false; btn.textContent = label;
+        if (ok) { showDone(true); form.reset(); renderOrder(); update(); } else fallback();
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = label; fallback(); });
   });
 
   $("done-copy").addEventListener("click", function (e) {
