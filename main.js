@@ -47,9 +47,9 @@
   // Fanartikel, wie auf marc-lustenberger.ch.
   // chf = Preis pro Stück; sizes = wählbare Grössen (leer = Einheitsgrösse).
   var PRODUCTS = [
-    { id: "shirt", name: "T-Shirt", img: "fan-shirt.jpg", text: "Hochwertiges T-Shirt aus 100 % Baumwolle.", chf: 45, sizes: ["S", "M", "L", "XL", "XXL"], ship: "Versand CHF 5.00 bei 1 Shirt, ab 2 Shirts CHF 12.00" },
-    { id: "cap-team", name: "Cap Team Lustenberger", img: "fan-cap-team.jpg", text: "Sehr hochwertiges Cap mit braunem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
-    { id: "cap", name: "Cap", img: "fan-cap.jpg", text: "Sehr hochwertiges Cap mit beigem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
+    { id: "shirt", name: "T-Shirt", img: "shop-shirt-1.jpg", gallery: ["shop-shirt-1.jpg", "shop-shirt-2.jpg", "shop-shirt-3.jpg"], text: "Hochwertiges T-Shirt aus 100 % Baumwolle.", chf: 45, sizes: ["S", "M", "L", "XL", "XXL"], ship: "Versand CHF 5.00 bei 1 Shirt, ab 2 Shirts CHF 12.00" },
+    { id: "cap-team", name: "Cap Team Lustenberger", img: "shop-capteam-1.jpg", gallery: ["shop-capteam-1.jpg", "shop-capteam-2.jpg", "shop-capteam-3.jpg"], text: "Sehr hochwertiges Cap mit braunem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
+    { id: "cap", name: "Cap Marc", img: "shop-cap-1.jpg", gallery: ["shop-cap-1.jpg", "shop-cap-2.jpg"], text: "Sehr hochwertiges Cap mit beigem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
     { id: "autogramm", name: "Autogrammkarte", img: "fan-autogramm.jpg", text: "Frankiertes, adressiertes C5-Kuvert senden an: Marc Lustenberger, Buechmatt 2, 6166 Hasle.", chf: 0, ship: "gegen frankiertes Rückkuvert", noOrder: true }
   ];
 
@@ -218,8 +218,29 @@
       var li = el("li", "p3d");
       var card = el("div", "p3d__card");
       var stage = el("div", "p3d__stage");
-      var img = el("img"); img.src = "assets/img/" + p.img; img.alt = p.name; img.loading = "lazy";
-      stage.appendChild(img);
+      var pics = p.gallery || [p.img];
+      var track = el("div", "p3d__track");
+      pics.forEach(function (src, k) { var im = el("img"); im.src = "assets/img/" + src; im.alt = p.name + (pics.length > 1 ? " – Bild " + (k + 1) : ""); im.loading = "lazy"; im.decoding = "async"; track.appendChild(im); });
+      stage.appendChild(track);
+      if (pics.length > 1) {
+        stage.classList.add("is-gallery");
+        var idx = 0, dots = el("div", "p3d__dots");
+        var go = function (n) {
+          idx = (n + pics.length) % pics.length;
+          track.style.transform = "translateX(" + (-100 * idx) + "%)";
+          [].forEach.call(dots.children, function (d, j) { d.classList.toggle("is-on", j === idx); d.setAttribute("aria-current", j === idx ? "true" : "false"); });
+        };
+        pics.forEach(function (_, j) { var d = el("button", "p3d__dot"); d.type = "button"; d.setAttribute("aria-label", "Bild " + (j + 1)); d.addEventListener("click", function () { go(j); }); dots.appendChild(d); });
+        var prev = el("button", "p3d__nav p3d__nav--prev", "←"); prev.type = "button"; prev.setAttribute("aria-label", "Vorheriges Bild");
+        var next = el("button", "p3d__nav p3d__nav--next", "→"); next.type = "button"; next.setAttribute("aria-label", "Nächstes Bild");
+        prev.addEventListener("click", function () { go(idx - 1); });
+        next.addEventListener("click", function () { go(idx + 1); });
+        var sx = null;
+        stage.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
+        stage.appendChild(prev); stage.appendChild(next); stage.appendChild(dots);
+        go(0);
+      }
       card.appendChild(stage);
       var body = el("div", "p3d__body");
       body.appendChild(el("h3", null, p.name));
@@ -233,16 +254,6 @@
       card.appendChild(body);
       li.appendChild(card);
       products.appendChild(li);
-      // 3D-Neigung folgt der Maus
-      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-        stage.addEventListener("pointermove", function (e) {
-          var r = stage.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          stage.style.setProperty("--ry", (x * 18).toFixed(1) + "deg");
-          stage.style.setProperty("--rx", (-y * 14).toFixed(1) + "deg");
-        });
-        stage.addEventListener("pointerleave", function () { stage.style.removeProperty("--ry"); stage.style.removeProperty("--rx"); });
-      }
     });
   }
 

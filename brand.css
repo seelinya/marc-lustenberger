@@ -1428,3 +1428,18 @@ a.md-item:hover { color: var(--blue); }
 .m-sbar .logo-marquee__track img[src*="bacher"] { height: 34px !important; } .m-sbar .logo-marquee__track img[src*="kunz"], .m-sbar .logo-marquee__track img[src*="lehn-holz"] { height: 60px !important; }
 /* Fanshop: drei Artikel über die ganze Breite */
 @media (min-width: 901px) { .p3d-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Fanshop: Fotos ohne grauen Hintergrund, durchklickbar */
+.p3d__stage { background: none !important; perspective: none; overflow: hidden; display: block; }
+.p3d__stage::after { display: none !important; }
+.p3d__track { display: flex; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.p3d__track img { flex: 0 0 100%; width: 100% !important; max-width: none !important; height: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: none !important; animation: none !important; transform: none !important; border-radius: 0 !important; }
+.p3d__card:hover { transform: none !important; }
+.p3d__nav { position: absolute; top: 50%; width: 42px; height: 42px; margin-top: -21px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); font-weight: 900; font-size: 17px; cursor: pointer; opacity: 0; transition: opacity .3s, background .3s; z-index: 2; }
+.p3d__nav--prev { left: 12px; } .p3d__nav--next { right: 12px; }
+.p3d__stage:hover .p3d__nav, .p3d__nav:focus-visible { opacity: 1; }
+.p3d__nav:hover { background: #fff; }
+.p3d__dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+.p3d__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: background .3s, transform .3s; }
+.p3d__dot.is-on { background: #fff; transform: scale(1.25); }
+@media (hover: none) { .p3d__nav { opacity: 1; width: 36px; height: 36px; margin-top: -18px; font-size: 15px; } }
