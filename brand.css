@@ -1600,3 +1600,6 @@ a.md-item:hover { color: var(--blue); }
 @media (max-width: 640px) { .m-thanks .m-wall, .m-thanks .m-wallgrp, .m-thanks .tiers, .m-wallrest { width: 100% !important; align-items: stretch !important; } .m-thanks .m-wall { align-items: center !important; } .m-thanks .m-wall .m-wall__logo { width: 100% !important; max-width: none !important; } }
 @media (max-width: 640px) { .m-thanks .m-wall > li { width: 100%; max-width: 340px; display: block; } }
 @media (max-width: 640px) { .m-thanks .m-wallrest .m-wall--rest > li, .m-thanks .m-wall > li { width: 100% !important; max-width: 340px !important; flex: 0 0 auto !important; } }
+/* Kontakt: Hintergrundbild mit fester Höhe, damit es beim Wechseln der Auswahl nicht springt */
+.contact .contact__img { top: 0 !important; bottom: auto !important; height: max(100svh, 860px) !important; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
+.contact .contact__shade { top: 0 !important; bottom: auto !important; height: max(100svh, 860px) !important; }
