@@ -1562,3 +1562,41 @@ a.md-item:hover { color: var(--blue); }
 .form .chips > legend::after { content: "  ·  eins auswählen"; font-weight: 400; font-size: .85em; color: var(--ink-soft, #6b7680); white-space: pre; }
 .form .chips--multi > legend::after { content: "  ·  mehrere möglich"; }
 @media (max-width: 640px) { .form .chips > label > span { min-height: 48px; } }
+/* Erfolge & Resultate: mobile visuell aufgeräumt */
+@media (max-width: 760px) {
+  .er-stats__grid { grid-template-columns: 1fr 1fr !important; gap: 0 !important; padding-block: 28px 30px !important; }
+  .er-stats__grid > div { padding: 16px 0 16px 0 !important; border-left: 0 !important; border-top: 1px solid rgba(255,255,255,.22); gap: 4px !important; }
+  .er-stats__grid > div:nth-child(even) { padding-left: 18px !important; border-left: 1px solid rgba(255,255,255,.22) !important; }
+  .er-stats__grid > div:last-child { order: -1; grid-column: 1 / -1; border-top: 0; padding: 0 0 20px !important; display: flex !important; align-items: baseline; gap: 14px !important; }
+  .er-stats__grid > div:last-child dd { font-size: 76px !important; }
+  .er-stats__grid > div:last-child dt { font-size: 13px !important; color: #fff; }
+  .er-stats__grid dd { font-size: 40px !important; }
+  .er-stats__grid dt { font-size: 10.5px !important; letter-spacing: .12em !important; line-height: 1.35; }
+
+  .er-year__head { align-items: center !important; }
+  .er-year__title { font-size: 48px !important; }
+  .er-year__sum { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; background: #EAF0F4; color: var(--blue); font-size: 11px !important; letter-spacing: .12em !important; }
+  .er-table tr { grid-template-columns: 54px minmax(0, 1fr) auto !important; grid-template-areas: "r n k" "r d k" !important; column-gap: 14px !important; row-gap: 2px; align-items: center; padding: 14px 0 !important; }
+  .er-rank { grid-area: r !important; align-self: center !important; display: grid; place-items: center; width: 54px !important; height: 54px; border-radius: 12px; background: #F1F3F5; text-align: center !important; font-size: 18px !important; color: var(--ink); }
+  .er-table tr.is-win .er-rank { background: var(--blue); color: #fff !important; }
+  .er-table tr.is-kranz:not(.is-win) .er-rank { background: #EAF0F4; color: var(--blue); }
+  .er-name { grid-area: n !important; padding-top: 0 !important; font-size: 16px; line-height: 1.3; }
+  .er-date { grid-area: d !important; font-size: 12.5px !important; }
+  .er-kranz { grid-area: k !important; align-self: center; }
+  .er-badge { padding: 0 !important; width: 30px; height: 30px; border-radius: 50%; font-size: 0 !important; display: inline-grid !important; place-items: center; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat !important; }
+  .er-row--wertung { grid-template-areas: "r n k" "r n k" !important; border-radius: 12px; margin: 6px 0; }
+  .er-row--wertung td:first-child { display: none; }
+}
+
+/* Sponsoren mobile: Logos auf hellen Karten, farbig sobald sie in der Bildschirmmitte sind */
+@media (max-width: 640px) {
+  .m-wall__logo { background: #F4F6F8; border-radius: 14px; min-height: 92px; align-items: center; padding: 16px 20px; box-sizing: border-box; transition: background .4s; }
+  .m-wall--main .m-wall__logo { min-height: 118px; }
+  .m-wall, .m-wall--main, .m-wall--co, .m-wallrest .m-wall--rest { gap: 12px !important; }
+}
+.m-wall__logo.is-live img { filter: none !important; opacity: 1 !important; }
+.m-wall__logo.is-live { background: #fff; box-shadow: 0 4px 18px rgba(20,30,40,.08); }
+@media (max-width: 640px) { .m-wall .m-wall__logo { width: 100% !important; max-width: 340px; display: flex !important; justify-content: center; } }
+@media (max-width: 640px) { .m-thanks .m-wall, .m-thanks .m-wallgrp, .m-thanks .tiers, .m-wallrest { width: 100% !important; align-items: stretch !important; } .m-thanks .m-wall { align-items: center !important; } .m-thanks .m-wall .m-wall__logo { width: 100% !important; max-width: none !important; } }
+@media (max-width: 640px) { .m-thanks .m-wall > li { width: 100%; max-width: 340px; display: block; } }
+@media (max-width: 640px) { .m-thanks .m-wallrest .m-wall--rest > li, .m-thanks .m-wall > li { width: 100% !important; max-width: 340px !important; flex: 0 0 auto !important; } }

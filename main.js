@@ -623,6 +623,12 @@
     else window.addEventListener("load", function () { setTimeout(startHero, 200); });
   }
 
+  // Touch-Geräte: Sponsorenlogos werden farbig, wenn sie in der Bildschirmmitte sind
+  if ("IntersectionObserver" in window && window.matchMedia && window.matchMedia("(hover: none)").matches) {
+    var liveIO = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target.classList.toggle("is-live", e.isIntersecting); }); }, { rootMargin: "-38% 0px -38% 0px" });
+    setTimeout(function () { document.querySelectorAll(".m-wall__logo").forEach(function (l) { liveIO.observe(l); }); }, 600);
+  }
+
   // Seite «Erfolge & Resultate»: Kennzahlen und Tabellen aus resultate.js
   var erStats = document.getElementById("er-stats"), erYears = document.getElementById("er-years");
   if (erStats && window.ML_STATS) {
