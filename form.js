@@ -309,8 +309,16 @@
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ _subject: msg.subject, _replyto: val("f-mail"), _template: "box", Name: name, "E-Mail": val("f-mail"), Telefon: val("f-phone") || "–", Nachricht: msg.body })
-    }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === "true"; }); })
-      .then(function (ok) {
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && String(j.success) === "true", msg: String(j.message || "") }; }); })
+      .then(function (res) {
+        var ok = res.ok;
+        if (!ok && /activat/i.test(res.msg)) {
+          btn.disabled = false; btn.textContent = label;
+          var e = $("send-err");
+          e.innerHTML = "Das Formular ist noch nicht freigeschaltet. FormSubmit hat eine Bestätigungs-E-Mail an " + EMAIL + " geschickt. Darin auf «Activate Form» klicken, danach funktioniert das Senden.";
+          e.hidden = false;
+          return;
+        }
         if (ok) { btn.disabled = false; btn.textContent = label; showDone(true); form.reset(); lines.forEach(function (l) { l.qty = 0; }); renderOrder(); update(); } else fallback();
       })
       .catch(fallback);
