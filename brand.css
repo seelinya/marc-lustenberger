@@ -1531,3 +1531,14 @@ a.md-item:hover { color: var(--blue); }
   .m-wall__logo img[src*="bacher"] { height: 40px !important; }
 }
 @media (max-width: 640px) { .m-wallrest .m-wall--rest .m-wall__logo img[src*="entlebucher-sv"], .m-wallrest .m-wall--rest .m-wall__logo img[src*="lksv"] { height: 96px !important; } }
+/* Mobile: Kontakt im Menü als sichtbarer Button, Zahlung untereinander, Footer-Links ohne «hängendes» Hover */
+@media (max-width: 920px) {
+  .menu .menu__cta, .head.is-solid .menu .menu__cta { align-self: flex-start; display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; margin-top: 28px !important; padding: 0 26px !important; background: var(--blue) !important; border: 0 !important; color: #fff !important; font-size: 13px !important; letter-spacing: .16em !important; border-radius: 999px !important; }
+}
+@media (max-width: 640px) {
+  .pay { grid-template-columns: 1fr !important; }
+  .pay__opt, .pay__box { width: 100%; }
+}
+@media (hover: none) {
+  .m-foot a:hover, .m-foot__col a:hover { color: inherit !important; opacity: 1 !important; }
+}
