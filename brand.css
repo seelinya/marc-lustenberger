@@ -1665,3 +1665,6 @@ a.md-item:hover { color: var(--blue); }
   .m-thanks .m-wall__logo img[src*="bacher"] { max-height: 44px !important; }
 }
 @media (min-width: 641px) { .m-thanks .m-wall { justify-items: stretch !important; } .m-thanks .m-wall > li { width: 100% !important; } }
+/* Lehner-Logo in Graustufen dunkler (VERSAND ist im Original hellgrau) */
+.m-wall__logo img[src*="lehner"], .m-sbar .logo-marquee__track img[src*="lehner"] { filter: grayscale(1) brightness(.45) contrast(1.6) !important; }
+.m-wall__logo:hover img[src*="lehner"], .m-wall__logo.is-live img[src*="lehner"], .m-sbar .logo-marquee__track a:hover img[src*="lehner"] { filter: none !important; }
