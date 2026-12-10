@@ -1350,3 +1350,20 @@ a.md-item:hover { color: var(--blue); }
 /* Footer unten: «Schwing gegen mich» klein mit Icon */
 .m-foot__legal a.m-foot__game { display: inline-flex; align-items: center; gap: 7px; }
 .m-foot__legal .m-foot__game svg { width: 18px; height: 14px; }
+/* Sponsorenlogos grösser */
+@media (min-width: 901px) {
+  .m-wall--main .m-wall__logo img { max-height: 130px !important; max-width: 400px !important; width: 30vw; height: auto; }
+  .m-wall--co { gap: 36px clamp(36px, 4.5vw, 70px); }
+  .m-wall--co .m-wall__logo img { max-height: 78px !important; max-width: 220px !important; width: 15vw; height: auto; }
+  .m-wallrest .m-wall--rest { gap: 36px; }
+  .m-wallrest .m-wall--rest .m-wall__logo img { max-height: 80px !important; max-width: 220px !important; width: 15vw; height: auto; }
+}
+@media (max-width: 900px) {
+  .m-wall--main .m-wall__logo img { max-height: 90px !important; max-width: 280px !important; width: 60vw; }
+  .m-wall--co .m-wall__logo img { max-height: 52px !important; max-width: 130px !important; width: 26vw; }
+  .m-wallrest .m-wall--rest .m-wall__logo img { max-height: 48px !important; max-width: 140px !important; width: 30vw; }
+}
+@media (min-width: 901px) {
+  .m-wall--co { flex-wrap: nowrap; gap: clamp(24px, 3.4vw, 56px); }
+  .m-wall--co .m-wall__logo img { width: clamp(110px, 10.5vw, 165px); max-height: 74px !important; }
+}
