@@ -171,7 +171,7 @@
     }
     var list = next.length ? next : saison.feste;
     var note = document.getElementById("kalender-note");
-    if (note) note.textContent = next.length ? "Saison " + next[0].date.slice(0, 4) : "Saison " + saison.jahr + " · Die Termine " + (parseInt(saison.jahr, 10) + 1) + " folgen";
+    if (note) note.textContent = next.length ? "Saison " + next[0].date.slice(0, 4) : "Die Termine " + (parseInt(saison.jahr, 10) + 1) + " folgen";
     list.forEach(function (t) {
       var li = el("li", "m-fest" + (next.length ? " m-fest--next" : ""));
       var p = t.date.split("-");
@@ -576,10 +576,10 @@
   if (hs && !reduce) {
     // Start fix: Jubel, Zweikampf. Danach abwechselnd Fanclub/Jugend und Schwingen, je zufällig
     var HERO_START = [["jubel.jpg", "55% 30%"], ["hero/h-04.jpg", "58% 30%"]];
-    var HERO_FAN = [["hero/h-03.jpg", "45% 30%"]];
+    var HERO_FAN = [];
     var HERO_SW = [["hero/h-15.jpg", "62% 30%", "70% 30%"], ["hero/h-16.jpg", "62% 30%"]];
     // Bilder, die näher herangezoomt werden
-    var HERO_ZOOM = { "hero/h-03.jpg": 1.3 };
+    var HERO_ZOOM = {};
     var shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
     shuffle(HERO_FAN); shuffle(HERO_SW);
     var HERO = HERO_START.slice(), fi = 0, si = 0;
