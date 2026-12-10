@@ -1347,3 +1347,6 @@ a.md-item:hover { color: var(--blue); }
 .m-card__img img[src*="weg-2024"] { object-position: 50% 50%; }
 .m-card__img img[src*="weg-2025"] { object-position: 45% 35%; }
 .m-card__img img[src*="weg-2026"] { object-position: 60% 30%; }
+/* Footer unten: «Schwing gegen mich» klein mit Icon */
+.m-foot__legal a.m-foot__game { display: inline-flex; align-items: center; gap: 7px; }
+.m-foot__legal .m-foot__game svg { width: 18px; height: 14px; }
