@@ -1551,3 +1551,14 @@ a.md-item:hover { color: var(--blue); }
   .m-foot__col h4 { margin-bottom: 8px !important; }
   .m-foot__col a { min-height: 38px !important; padding: 0 !important; font-size: 15px !important; }
 }
+/* Formular: Auswahl-Optionen klar als «anklickbar» erkennbar */
+.form .chips > label > span { display: inline-flex !important; align-items: center; justify-content: flex-start !important; gap: 10px; padding: 11px 18px 11px 13px !important; border: 1.5px solid #C3CDD5 !important; border-radius: 12px !important; background: #fff !important; color: var(--ink) !important; font-weight: 600; text-align: left; box-shadow: 0 1px 2px rgba(20,30,40,.06); transition: border-color .2s, background .2s, box-shadow .2s; }
+.form .chips > label > span::before { content: "" !important; flex: none; width: 18px; height: 18px; border: 2px solid #9AA8B3; border-radius: 50%; background: #fff; transition: background .2s, border-color .2s, box-shadow .2s; }
+.form .chips--multi > label > span::before { border-radius: 5px; }
+.form .chips > label:hover > span { border-color: var(--blue) !important; box-shadow: 0 2px 8px rgba(79,107,127,.15); }
+.form .chips input:checked + span { background: #EAF0F4 !important; border-color: var(--blue) !important; color: var(--ink) !important; box-shadow: 0 0 0 1px var(--blue); }
+.form .chips input:checked + span::before { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+.form .chips--multi input:checked + span::before { box-shadow: none; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.form .chips > legend::after { content: "  ·  eins auswählen"; font-weight: 400; font-size: .85em; color: var(--ink-soft, #6b7680); white-space: pre; }
+.form .chips--multi > legend::after { content: "  ·  mehrere möglich"; }
+@media (max-width: 640px) { .form .chips > label > span { min-height: 48px; } }
