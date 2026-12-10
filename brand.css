@@ -1494,3 +1494,4 @@ a.md-item:hover { color: var(--blue); }
 /* Hero: Zoom pro Bild (--z) */
 .m-hero__slide.is-kb { animation-name: m-glide-z !important; }
 @keyframes m-glide-z { from { transform: translate3d(-1.2%, 0, 0) scale(calc(1.09 * var(--z, 1))); } to { transform: translate3d(1.2%, 0, 0) scale(calc(1.04 * var(--z, 1))); } }
+.m-hero:not(.sp-hero) .hero__img { object-position: 55% 30% !important; }
