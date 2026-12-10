@@ -1476,3 +1476,5 @@ a.md-item:hover { color: var(--blue); }
 .m-hero__slide.is-kb { animation: m-glide 11s linear forwards !important; }
 @keyframes m-glide { from { transform: translate3d(-1.2%, 0, 0) scale(1.09); } to { transform: translate3d(1.2%, 0, 0) scale(1.04); } }
 .m-hero__slide { filter: none !important; will-change: transform, opacity; }
+/* Hero etwas dunkler, Farbe bleibt */
+.m-hero__shade { box-shadow: inset 0 0 0 100vmax rgba(0,0,0,.14); }
