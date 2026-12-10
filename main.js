@@ -571,19 +571,38 @@
     }, { passive: true });
   });
 
-  // Hero-Video erst nach dem Laden der Seite holen, damit der Start schnell bleibt
-  var hv = document.querySelector(".m-hero__video");
-  if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-    var startVideo = function () {
-      hv.src = hv.getAttribute("data-src");
-      hv.addEventListener("playing", function () { hv.classList.add("is-playing"); }, { once: true });
-      var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
-        en.forEach(function (e) { if (e.isIntersecting) { var q = hv.play(); if (q && q.catch) q.catch(function () {}); } else hv.pause(); });
-      }).observe(hv);
+  // Hero: Bilder in zufälliger Reihenfolge, weich überblendet
+  var hs = document.querySelector(".m-hero__slides");
+  if (hs && !reduce) {
+    var HERO = [
+      ["hero/h-01.jpg", "55% 22%"], ["hero/h-02.jpg", "62% 45%"], ["hero/h-03.jpg", "45% 30%"], ["hero/h-04.jpg", "58% 30%"],
+      ["hero/h-05.jpg", "42% 40%"], ["hero/h-06.jpg", "50% 45%"], ["hero/h-07.jpg", "50% 35%"], ["hero/h-08.jpg", "62% 45%"],
+      ["hero/h-09.jpg", "60% 45%"], ["hero/h-10.jpg", "45% 40%"],
+      ["jubel.jpg", "55% 30%"], ["wurf.jpg", "50% 40%"], ["wurf-2.jpg", "50% 40%"], ["lupf.jpg", "50% 40%"],
+      ["schultern.jpg", "50% 30%"], ["zweikampf.jpg", "50% 40%"]
+    ];
+    for (var hi = HERO.length - 1; hi > 0; hi--) { var hj = Math.floor(Math.random() * (hi + 1)), ht = HERO[hi]; HERO[hi] = HERO[hj]; HERO[hj] = ht; }
+    var layers = [el("img", "m-hero__slide"), el("img", "m-hero__slide")];
+    layers.forEach(function (im) { im.alt = ""; im.decoding = "async"; hs.appendChild(im); });
+    var hIdx = 0, hCur = 0, hTimer = null, hVisible = true;
+    var showSlide = function () {
+      var item = HERO[hIdx % HERO.length], next = layers[1 - hCur], pre = new Image();
+      pre.onload = function () {
+        next.src = pre.src; next.style.objectPosition = item[1];
+        next.classList.remove("is-on"); void next.offsetWidth; next.classList.add("is-on");
+        layers[hCur].classList.remove("is-on"); hCur = 1 - hCur;
+        var after = HERO[(hIdx + 1) % HERO.length]; (new Image()).src = "assets/img/" + after[0];
+        hIdx++;
+      };
+      pre.src = "assets/img/" + item[0];
     };
-    if (document.readyState === "complete") setTimeout(startVideo, 300);
-    else window.addEventListener("load", function () { setTimeout(startVideo, 300); });
+    var startHero = function () {
+      showSlide();
+      hTimer = setInterval(function () { if (hVisible && !document.hidden) showSlide(); }, 5200);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { hVisible = en[0].isIntersecting; }).observe(hs);
+    };
+    if (document.readyState === "complete") setTimeout(startHero, 200);
+    else window.addEventListener("load", function () { setTimeout(startHero, 200); });
   }
 
   // Seite «Erfolge & Resultate»: Kennzahlen und Tabellen aus resultate.js
