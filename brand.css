@@ -1392,3 +1392,4 @@ a.md-item:hover { color: var(--blue); }
 @media (max-width: 900px) { .m-wallrest .m-wall--rest { gap: 30px 34px !important; } }
 /* Fanshop: Einleitung auf einer Zeile (Desktop) */
 @media (min-width: 901px) { .fs-top .fs-lead { max-width: none; white-space: nowrap; } }
+.m-ig__item img[src*="ig-19"], .m-ig__item img[src*="ig-20"] { object-position: 50% 8%; }
