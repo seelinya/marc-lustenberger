@@ -580,6 +580,8 @@
       ["hero/h-17.jpg", "70% 40%", "78% 40%"], ["hero/h-18.jpg", "52% 40%", "55% 40%"], ["hero/h-19.jpg", "50% 30%"]];
     var HERO_SW = [["hero/h-08.jpg", "62% 45%"], ["hero/h-10.jpg", "45% 40%"],
       ["hero/h-13.jpg", "62% 25%", "70% 25%"], ["hero/h-15.jpg", "62% 30%", "70% 30%"], ["hero/h-16.jpg", "62% 30%"]];
+    // Bilder, die näher herangezoomt werden
+    var HERO_ZOOM = { "hero/h-01.jpg": 1.3, "hero/h-03.jpg": 1.3, "hero/h-06.jpg": 1.28, "hero/h-19.jpg": 1.25, "hero/h-11.jpg": 1.3 };
     var shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
     shuffle(HERO_FAN); shuffle(HERO_SW);
     var HERO = HERO_START.slice(), fi = 0, si = 0;
@@ -599,7 +601,10 @@
     var showSlide = function () {
       var item = HERO[hIdx % HERO.length], next = layers[1 - hCur];
       var swap = function () {
-        next.style.objectPosition = (item[2] && window.innerWidth < 700) ? item[2] : item[1];
+        var pos = (item[2] && window.innerWidth < 700) ? item[2] : item[1];
+        next.style.objectPosition = pos;
+        var zf = HERO_ZOOM[item[0]] || 1;
+        next.style.setProperty("--z", zf); next.style.transformOrigin = pos;
         next.classList.remove("is-kb"); void next.offsetWidth;
         requestAnimationFrame(function () {
           next.classList.add("is-kb", "is-on");
