@@ -47,10 +47,10 @@
   // Fanartikel, wie auf marc-lustenberger.ch.
   // chf = Preis pro Stück; sizes = wählbare Grössen (leer = Einheitsgrösse).
   var PRODUCTS = [
-    { id: "shirt", name: "T-Shirt", img: "shop-shirt-1.jpg", gallery: ["shop-shirt-1.jpg", "shop-shirt-2.jpg", "shop-shirt-3.jpg"], text: "Hochwertiges T-Shirt aus 100 % Baumwolle.", chf: 45, sizes: ["S", "M", "L", "XL", "XXL"], ship: "Versand CHF 5.00 bei 1 Shirt, ab 2 Shirts CHF 12.00" },
+    { id: "shirt", name: "T-Shirt", img: "shop-shirt-1.jpg", gallery: ["shop-shirt-1.jpg", "shop-shirt-2.jpg", "shop-shirt-3.jpg"], text: "Hochwertiges T-Shirt aus 100 % Baumwolle.", chf: 45, sizes: ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"], ship: "Versand CHF 5.00 bei 1 Shirt, ab 2 Shirts CHF 12.00" },
     { id: "cap-team", name: "Cap Team Lustenberger", img: "shop-capteam-1.jpg", gallery: ["shop-capteam-1.jpg", "shop-capteam-2.jpg", "shop-capteam-3.jpg"], text: "Sehr hochwertiges Cap mit braunem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
     { id: "cap", name: "Cap Marc", img: "shop-cap-1.jpg", gallery: ["shop-cap-1.jpg", "shop-cap-2.jpg"], text: "Sehr hochwertiges Cap mit beigem Stick. Einheitsgrösse.", chf: 30, ship: "Versand CHF 12.00" },
-    { id: "autogramm", name: "Autogrammkarte", img: "fan-autogramm.jpg", text: "Frankiertes, adressiertes C5-Kuvert senden an: Marc Lustenberger, Buechmatt 2, 6166 Hasle.", chf: 0, ship: "gegen frankiertes Rückkuvert", noOrder: true }
+    { id: "autogramm", name: "Autogrammkarte", img: "ak-front.jpg", text: "Frankiertes, adressiertes C5-Kuvert senden an: Marc Lustenberger, Buechmatt 2, 6166 Hasle.", chf: 0, ship: "gegen frankiertes Rückkuvert", noOrder: true }
   ];
 
   // Kalender: kommende Schwingfeste. Während der Saison wöchentlich pflegen (Datum JJJJ-MM-TT).
