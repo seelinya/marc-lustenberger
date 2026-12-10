@@ -1495,3 +1495,15 @@ a.md-item:hover { color: var(--blue); }
 .m-hero__slide.is-kb { animation-name: m-glide-z !important; }
 @keyframes m-glide-z { from { transform: translate3d(-1.2%, 0, 0) scale(calc(1.09 * var(--z, 1))); } to { transform: translate3d(1.2%, 0, 0) scale(calc(1.04 * var(--z, 1))); } }
 .m-hero:not(.sp-hero) .hero__img { object-position: 55% 30% !important; }
+/* Mobile-Feinschliff (Handy-Screenshots) */
+.head.is-solid { background: #fff !important; }
+@media (max-width: 640px) {
+  /* Fanshop: ein Artikel pro Zeile, keine Lücke */
+  .p3d-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .p3d-grid .p3d__body h3 { font-size: 24px !important; }
+  /* Hauptsponsoren etwas kleiner */
+  .m-wall--main .m-wall__logo img { max-width: 200px !important; }
+  /* Quadratische Verbandslogos grösser */
+  .m-wall__logo img[src*="entlebucher-sv"], .m-wall__logo img[src*="lksv"] { max-height: 110px !important; max-width: 110px !important; height: 110px !important; width: auto !important; }
+  .m-wall__logo img[src*="kanton-luzern"] { max-width: 150px !important; }
+}
