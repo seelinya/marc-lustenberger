@@ -1379,3 +1379,16 @@ a.md-item:hover { color: var(--blue); }
 .m-ig-run::-webkit-scrollbar { display: none; }
 .m-ig-run:active { cursor: grabbing; }
 .m-ig-run img { -webkit-user-drag: none; user-select: none; }
+/* Sponsoren: mehr Luft */
+.m-thanks .tiers { gap: clamp(56px, 6vw, 88px) !important; }
+.m-wallgrp { gap: clamp(28px, 3vw, 40px); }
+@media (min-width: 901px) {
+  .m-wall--co { gap: clamp(36px, 4.6vw, 76px) !important; }
+  .m-wall--co .m-wall__logo img { width: clamp(100px, 9.2vw, 145px) !important; }
+  .m-wallrest { gap: 64px clamp(40px, 4vw, 72px) !important; }
+  .m-wallrest .m-wall--rest { gap: 48px !important; }
+  .m-wallrest .m-wall--rest .m-wall__logo img { width: min(13vw, 180px) !important; max-height: 72px !important; }
+}
+@media (max-width: 900px) { .m-wallrest .m-wall--rest { gap: 30px 34px !important; } }
+/* Fanshop: Einleitung auf einer Zeile (Desktop) */
+@media (min-width: 901px) { .fs-top .fs-lead { max-width: none; white-space: nowrap; } }
