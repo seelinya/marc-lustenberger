@@ -576,10 +576,10 @@
   if (hs && !reduce) {
     // Start fix: Brunnen, Jubel, Zweikampf. Danach abwechselnd Fanclub/Jugend und Schwingen, je zufällig
     var HERO_START = [["hero/h-05.jpg", "42% 40%"], ["jubel.jpg", "55% 30%"], ["hero/h-04.jpg", "58% 30%"]];
-    var HERO_FAN = [["hero/h-01.jpg", "55% 22%"], ["hero/h-02.jpg", "62% 45%"], ["hero/h-03.jpg", "45% 30%"], ["hero/h-06.jpg", "50% 45%"], ["hero/h-09.jpg", "60% 45%"],
-      ["hero/h-11.jpg", "50% 35%"], ["hero/h-12.jpg", "48% 55%", "50% 55%"], ["hero/h-17.jpg", "70% 40%", "78% 40%"], ["hero/h-18.jpg", "52% 40%", "55% 40%"], ["hero/h-19.jpg", "50% 30%"]];
-    var HERO_SW = [["hero/h-07.jpg", "50% 35%"], ["hero/h-08.jpg", "62% 45%"], ["hero/h-10.jpg", "45% 40%"], ["wurf.jpg", "50% 40%"], ["schultern.jpg", "50% 30%"],
-      ["hero/h-13.jpg", "62% 25%", "70% 25%"], ["hero/h-14.jpg", "55% 35%"], ["hero/h-15.jpg", "62% 30%", "70% 30%"], ["hero/h-16.jpg", "62% 30%"]];
+    var HERO_FAN = [["hero/h-01.jpg", "55% 22%"], ["hero/h-03.jpg", "45% 30%"], ["hero/h-06.jpg", "50% 45%"],
+      ["hero/h-17.jpg", "70% 40%", "78% 40%"], ["hero/h-18.jpg", "52% 40%", "55% 40%"], ["hero/h-19.jpg", "50% 30%"]];
+    var HERO_SW = [["hero/h-08.jpg", "62% 45%"], ["hero/h-10.jpg", "45% 40%"],
+      ["hero/h-13.jpg", "62% 25%", "70% 25%"], ["hero/h-15.jpg", "62% 30%", "70% 30%"], ["hero/h-16.jpg", "62% 30%"]];
     var shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
     shuffle(HERO_FAN); shuffle(HERO_SW);
     var HERO = HERO_START.slice(), fi = 0, si = 0;
