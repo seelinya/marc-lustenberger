@@ -1419,3 +1419,10 @@ a.md-item:hover { color: var(--blue); }
 .mc__link:hover .mc__go { opacity: 1; }
 .mc-all { margin-top: clamp(28px, 3vw, 40px); }
 @media (max-width: 560px) { .mc { flex-basis: 80vw; } }
+/* Logo-Laufband: Originalproportionen, mehr Abstand */
+.m-sbar .logo-marquee__track { gap: clamp(56px, 6vw, 96px) !important; align-items: center; padding-right: clamp(56px, 6vw, 96px); }
+.m-sbar .logo-marquee__track img { width: auto !important; height: auto !important; aspect-ratio: auto !important; max-height: 56px; max-width: 170px; padding: 0 !important; object-fit: contain; }
+@media (max-width: 560px) { .m-sbar .logo-marquee__track { gap: 40px !important; padding-right: 40px; } .m-sbar .logo-marquee__track img { max-height: 40px; max-width: 120px; } }
+.m-sbar .logo-marquee__track img { height: 52px !important; width: auto !important; max-height: none; max-width: 190px; }
+@media (max-width: 560px) { .m-sbar .logo-marquee__track img { height: 38px !important; max-width: 130px; } }
+.m-sbar .logo-marquee__track img[src*="bacher"] { height: 34px !important; } .m-sbar .logo-marquee__track img[src*="kunz"], .m-sbar .logo-marquee__track img[src*="lehn-holz"] { height: 60px !important; }
