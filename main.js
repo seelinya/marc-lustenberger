@@ -574,14 +574,19 @@
   // Hero: Bilder in zufälliger Reihenfolge, weich überblendet
   var hs = document.querySelector(".m-hero__slides");
   if (hs && !reduce) {
-    var HERO = [
-      ["hero/h-01.jpg", "55% 22%"], ["hero/h-02.jpg", "62% 45%"], ["hero/h-03.jpg", "45% 30%"], ["hero/h-04.jpg", "58% 30%"],
-      ["hero/h-05.jpg", "42% 40%"], ["hero/h-06.jpg", "50% 45%"], ["hero/h-07.jpg", "50% 35%"], ["hero/h-08.jpg", "62% 45%"],
-      ["hero/h-09.jpg", "60% 45%"], ["hero/h-10.jpg", "45% 40%"],
-      ["jubel.jpg", "55% 30%"], ["wurf.jpg", "50% 40%"], ["wurf-2.jpg", "50% 40%"], ["lupf.jpg", "50% 40%"],
-      ["schultern.jpg", "50% 30%"], ["zweikampf.jpg", "50% 40%"]
-    ];
-    for (var hi = HERO.length - 1; hi > 0; hi--) { var hj = Math.floor(Math.random() * (hi + 1)), ht = HERO[hi]; HERO[hi] = HERO[hj]; HERO[hj] = ht; }
+    // Start fix: Brunnen, Jubel, Zweikampf. Danach abwechselnd Fanclub/Jugend und Schwingen, je zufällig
+    var HERO_START = [["hero/h-05.jpg", "42% 40%"], ["jubel.jpg", "55% 30%"], ["hero/h-04.jpg", "58% 30%"]];
+    var HERO_FAN = [["hero/h-01.jpg", "55% 22%"], ["hero/h-02.jpg", "62% 45%"], ["hero/h-03.jpg", "45% 30%"], ["hero/h-06.jpg", "50% 45%"], ["hero/h-09.jpg", "60% 45%"]];
+    var HERO_SW = [["hero/h-07.jpg", "50% 35%"], ["hero/h-08.jpg", "62% 45%"], ["hero/h-10.jpg", "45% 40%"], ["wurf.jpg", "50% 40%"],
+      ["wurf-2.jpg", "50% 40%"], ["lupf.jpg", "50% 40%"], ["schultern.jpg", "50% 30%"], ["zweikampf.jpg", "50% 40%"]];
+    var shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
+    shuffle(HERO_FAN); shuffle(HERO_SW);
+    var HERO = HERO_START.slice(), fi = 0, si = 0;
+    while (fi < HERO_FAN.length || si < HERO_SW.length) {
+      if (fi < HERO_FAN.length) HERO.push(HERO_FAN[fi++]);
+      if (si < HERO_SW.length) HERO.push(HERO_SW[si++]);
+      if (HERO_SW.length - si > HERO_FAN.length - fi + 1 && si < HERO_SW.length) HERO.push(HERO_SW[si++]);
+    }
     var layers = [el("img", "m-hero__slide"), el("img", "m-hero__slide")];
     layers.forEach(function (im) { im.alt = ""; im.decoding = "async"; hs.appendChild(im); });
     var hIdx = 0, hCur = 0, hTimer = null, hVisible = true;
