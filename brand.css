@@ -1649,3 +1649,19 @@ a.md-item:hover { color: var(--blue); }
 .club__price { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); }
 .club__price span { font-weight: 900; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #C9D6E0; }
 .club__price strong { font-weight: 900; font-size: 22px; }
+/* Desktop: Sponsorenkarten weiss mit ganz leichtem Schatten, volle Breite */
+@media (min-width: 641px) {
+  .m-thanks .m-wall__logo { background: #fff !important; box-shadow: 0 1px 2px rgba(20,30,40,.04), 0 4px 16px rgba(20,30,40,.05); }
+  .m-thanks .m-wall__logo:hover { box-shadow: 0 2px 4px rgba(20,30,40,.05), 0 10px 28px rgba(20,30,40,.09); }
+  .m-thanks .m-wall--main { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; justify-content: stretch; gap: 18px !important; }
+  .m-thanks .m-wall--co { max-width: none !important; gap: 18px !important; }
+  .m-thanks .m-wallrest { gap: 18px !important; }
+  .m-thanks .m-wall--main .m-wall__logo { min-height: 170px; }
+}
+@media (min-width: 641px) { .m-thanks .m-wallgrp--main > .m-wall, .m-thanks .m-wallgrp--co > .m-wall { width: 100% !important; justify-self: stretch !important; } }
+@media (min-width: 641px) {
+  .m-thanks .m-wallrest .m-wallgrp { padding-inline: 0 !important; }
+  .m-thanks .m-wallrest .m-wall--rest { width: 100% !important; justify-self: stretch !important; }
+  .m-thanks .m-wall__logo img[src*="bacher"] { max-height: 44px !important; }
+}
+@media (min-width: 641px) { .m-thanks .m-wall { justify-items: stretch !important; } .m-thanks .m-wall > li { width: 100% !important; } }
