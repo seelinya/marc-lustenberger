@@ -1338,3 +1338,12 @@ a.md-item:hover { color: var(--blue); }
 /* Impressum & Datenschutz: Links beim Hovern dunkler */
 .imp-side a, .imp-text a { transition: color .25s; }
 .imp-side a:hover, .imp-text a:hover { color: #1E2B35; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Mein Weg: keine weisse Box, Text bleibt stehen – nur das Bild wird farbig und gleitet */
+.m-card, .m-card:hover, .m-card:focus { background: transparent !important; transform: none !important; box-shadow: none !important; }
+.m-card__img img { transition: filter .6s ease, transform 1.2s cubic-bezier(.16,1,.3,1) !important; }
+.m-card:hover .m-card__img img, .m-card:focus-visible .m-card__img img { transform: scale(1.06) !important; }
+.m-card__img img[src*="weg-2022"] { object-position: 47% 40%; }
+.m-card__img img[src*="weg-2024"] { object-position: 50% 50%; }
+.m-card__img img[src*="weg-2025"] { object-position: 45% 35%; }
+.m-card__img img[src*="weg-2026"] { object-position: 60% 30%; }
