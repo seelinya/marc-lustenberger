@@ -1603,3 +1603,42 @@ a.md-item:hover { color: var(--blue); }
 /* Kontakt: Hintergrundbild mit fester Höhe, damit es beim Wechseln der Auswahl nicht springt */
 .contact .contact__img { top: 0 !important; bottom: auto !important; height: max(100svh, 860px) !important; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
 .contact .contact__shade { top: 0 !important; bottom: auto !important; height: max(100svh, 860px) !important; }
+/* Desktop: gleiche Gestaltung wie mobile (Erfolge & Resultate, Sponsorenlogos) */
+@media (min-width: 761px) {
+  .er-stats__grid { grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)) !important; align-items: end; }
+  .er-stats__grid > div:last-child { order: -1; border-left: 0 !important; padding-left: 0 !important; display: flex !important; align-items: baseline; gap: 16px !important; }
+  .er-stats__grid > div:last-child dd { font-size: clamp(72px, 7vw, 110px) !important; }
+  .er-stats__grid > div:last-child dt { color: #fff; font-size: 13px; }
+  .er-stats__grid > div:first-child { border-left: 1px solid rgba(255,255,255,.25) !important; padding-left: clamp(12px, 2vw, 26px) !important; }
+  .er-year__head { align-items: center !important; }
+  .er-year__sum { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: #EAF0F4; color: var(--blue); }
+  .er-table thead { display: none; }
+  .er-table, .er-table tbody { display: block; }
+  .er-table tr { display: grid; grid-template-columns: 60px minmax(0, 1fr) 140px 40px; grid-template-areas: "r n d k"; column-gap: 22px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E4E7EA; transition: background .25s; }
+  .er-table tr:hover { background: #F7F9FA; }
+  .er-table td { border: 0 !important; padding: 0 !important; width: auto !important; }
+  .er-rank { grid-area: r; display: grid; place-items: center; width: 60px !important; height: 52px; border-radius: 12px; background: #F1F3F5; font-size: 18px !important; color: var(--ink); }
+  .er-table tr.is-win .er-rank { background: var(--blue); color: #fff !important; }
+  .er-table tr.is-kranz:not(.is-win) .er-rank { background: #EAF0F4; color: var(--blue); }
+  .er-name { grid-area: n; font-size: 17px; }
+  .er-date { grid-area: d; text-align: right; }
+  .er-kranz { grid-area: k; text-align: right; }
+  .er-table tbody tr:hover td { color: inherit; }
+  .er-badge { padding: 0 !important; width: 32px; height: 32px; border-radius: 50%; font-size: 0 !important; display: inline-grid !important; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat !important; }
+  .er-row--wertung { border-radius: 12px; margin: 8px 0; padding-inline: 10px !important; background: #F3F4F5; }
+  .er-row--wertung td:first-child { display: none; }
+}
+@media (min-width: 641px) {
+  .m-thanks .m-wall__logo { background: #F4F6F8; border-radius: 14px; display: flex !important; align-items: center; justify-content: center; padding: 18px 24px; box-sizing: border-box; min-height: 104px; transition: background .35s, box-shadow .35s, transform .35s; }
+  .m-thanks .m-wall__logo:hover { background: #fff; box-shadow: 0 8px 26px rgba(20,30,40,.10); transform: translateY(-2px); }
+  .m-thanks .m-wall--main { display: grid !important; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 16px !important; }
+  .m-thanks .m-wall--main .m-wall__logo { min-height: 150px; }
+  .m-thanks .m-wall--co { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px !important; max-width: 900px; margin-inline: auto; }
+  .m-thanks .m-wallrest .m-wall--rest { display: grid !important; grid-template-columns: 1fr; gap: 12px !important; }
+  .m-thanks .m-wall > li { width: 100%; }
+  .m-thanks .m-wall__logo img { max-height: 62px !important; max-width: 82% !important; width: auto !important; height: auto !important; }
+  .m-thanks .m-wall--main .m-wall__logo img { max-height: 86px !important; }
+  .m-thanks .m-wallrest .m-wall__logo { min-height: 92px; }
+  .m-thanks .m-wallrest .m-wall__logo img { max-height: 52px !important; }
+  .m-thanks .m-wallrest .m-wall__logo img[src*="entlebucher-sv"], .m-thanks .m-wallrest .m-wall__logo img[src*="lksv"] { max-height: 72px !important; }
+}
