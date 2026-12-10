@@ -1,7 +1,8 @@
 /* Kontakt- und Bestellformular
    Je nach Anliegen erscheinen passende Felder. Bei «Fanartikel bestellen» gibt es einen
    Warenkorb mit Mengen, T-Shirt-Grössen, Lieferart, Zahlung (TWINT oder Rechnung) und
-   einer laufenden Zusammenfassung. Abgeschickt wird per E-Mail-Programm (mailto). */
+   einer laufenden Zusammenfassung. Gesendet wird direkt an kontakt@marc-lustenberger.ch (FormSubmit),
+   bei einem Fehler öffnet sich als Rückfall das E-Mail-Programm (mailto). */
 (function () {
   "use strict";
 
@@ -312,7 +313,7 @@
     }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === "true"; }); })
       .then(function (ok) {
         btn.disabled = false; btn.textContent = label;
-        if (ok) { showDone(true); form.reset(); renderOrder(); update(); } else fallback();
+        if (ok) { showDone(true); form.reset(); lines.forEach(function (l) { l.qty = 0; }); renderOrder(); update(); } else fallback();
       })
       .catch(function () { btn.disabled = false; btn.textContent = label; fallback(); });
   });
