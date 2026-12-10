@@ -442,8 +442,11 @@
       var li = el("li", "m-ig__item");
       var a = el("a"); a.href = href; a.target = "_blank"; a.rel = "noopener";
       a.setAttribute("aria-label", caption ? "Instagram-Beitrag: " + caption.slice(0, 80) : "Instagram-Beitrag ansehen");
-      var im = el("img"); im.src = img; im.alt = ""; im.loading = "lazy";
-      a.appendChild(im);
+      if (/\.mp4$/.test(img)) {
+        var v = el("video"); v.src = img; v.poster = img.replace(/\.mp4$/, ".jpg"); v.muted = true; v.loop = true; v.autoplay = true;
+        v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "metadata";
+        a.appendChild(v);
+      } else { var im = el("img"); im.src = img; im.alt = ""; im.loading = "lazy"; a.appendChild(im); }
       if (isVideo) a.appendChild(el("span", "m-ig__play"));
       if (caption) a.appendChild(el("span", "m-ig__cap", caption.length > 110 ? caption.slice(0, 107) + "…" : caption));
       li.appendChild(a); igBox.appendChild(li);

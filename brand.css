@@ -1393,3 +1393,7 @@ a.md-item:hover { color: var(--blue); }
 /* Fanshop: Einleitung auf einer Zeile (Desktop) */
 @media (min-width: 901px) { .fs-top .fs-lead { max-width: none; white-space: nowrap; } }
 .m-ig__item img[src*="ig-19"], .m-ig__item img[src*="ig-20"] { object-position: 50% 8%; }
+.m-ig__item video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.m-ig__item a:hover video { filter: saturate(.9) contrast(1.04); transform: scale(1.05); }
+.m-ig__item img[src*="ig-22"], .m-ig__item img[src*="ig-23"] { object-position: 50% 62%; }
+.m-ig__item img[src*="ig-21"], .m-ig__item img[src*="ig-29"], .m-ig__item img[src*="ig-27"], .m-ig__item img[src*="ig-30"], .m-ig__item img[src*="ig-34"], .m-ig__item img[src*="ig-31"] { object-position: 50% 25%; }
