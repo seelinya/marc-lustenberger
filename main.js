@@ -12,7 +12,7 @@
   // url ist optional – ist sie gesetzt, wird das Logo verlinkt.
   var SPONSORS = [
     { tier: "Hauptsponsoren", main: true, items: [
-      { name: "Convicta Treuhand AG", logo: "convicta.png" },
+      { name: "Convicta Treuhand AG", url: "https://www.convicta.ch/", logo: "convicta.png" },
       { name: "Lehner Versand", url: "https://www.lehner-versand.ch/", logo: "lehner.png" }
     ]},
     { tier: "Co-Sponsoren", items: [
@@ -24,18 +24,18 @@
       { name: "Transport AG Entlebuch", url: "https://www.transentlebuch.ch/", logo: "transport-entlebuch.svg" }
     ]},
     { tier: "Ausrüster", items: [
-      { name: "Syform Advanced Nutrition", logo: "syform.png" },
+      { name: "Syform Advanced Nutrition", url: "https://syform.ch/", logo: "syform.png" },
       { name: "Kunz Sportshop Willisau", url: "https://www.kunzsport.ch/", logo: "kunz.png" },
       { name: "Alltex – bestickt.ch, bedruckt.ch", url: "https://www.bestickt.ch/", logo: "alltex.svg" }
     ]},
     { tier: "Partner", items: [
-      { name: "MedX Athletics", logo: "medx.svg" },
+      { name: "MedX Athletics", url: "https://med-athletics.ch/", logo: "medx.svg" },
       { name: "die Mobiliar, Generalagentur Willisau-Entlebuch", url: "https://www.mobiliar.ch/", logo: "mobiliar.png" }
     ]},
     { tier: "Begleiter", items: [
       { name: "Kanton Luzern", url: "https://www.lu.ch/", logo: "kanton-luzern.png" },
       { name: "Spitzensport Schweizer Armee", url: "https://www.vtg.admin.ch/de/spitzensport", logo: "spitzensport-armee.png" },
-      { name: "In & Out Cross Athletics", logo: "cross-athletics.png" }
+      { name: "In & Out Cross Athletics", url: "https://med-athletics.ch/", logo: "cross-athletics.png" }
     ]},
     { tier: "Verbände", items: [
       { name: "Innerschweizer Schwingerverband", url: "https://isv.esv.ch/", logo: "isv.png" },
