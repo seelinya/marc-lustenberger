@@ -247,7 +247,7 @@
       body.appendChild(el("p", "p3d__price", p.chf ? "CHF " + p.chf.toFixed(2) : "Gratis"));
       if (!p.noOrder) {
         var a = el("a", "btn m-btn m-btn--line p3d__btn", "Bestellen");
-        if (external) a.href = "index.html#bestellen-" + p.id;
+        if (external) a.href = "./#bestellen-" + p.id;
         else { var fs = document.getElementById("form"); a.href = "#" + ((fs && fs.closest("section") && fs.closest("section").id) || "kontakt"); a.setAttribute("data-product", p.id); }
         body.appendChild(a);
       }
