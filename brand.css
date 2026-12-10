@@ -1470,3 +1470,9 @@ a.md-item:hover { color: var(--blue); }
   linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 62%),
   linear-gradient(90deg, rgba(0,0,0,.32) 0%, rgba(0,0,0,0) 55%) !important; }
 @media (max-width: 640px) { .m-hero__shade { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%), linear-gradient(0deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,0) 70%) !important; } }
+/* Hero-Bildwechsel: sanft gleiten, ohne Ruckeln */
+.m-hero__slide { transition: opacity 2.6s cubic-bezier(.45,0,.25,1) !important; transform: translate3d(0,0,0) scale(1.04); backface-visibility: hidden; animation: none; }
+.m-hero__slide.is-on { animation: none; }
+.m-hero__slide.is-kb { animation: m-glide 11s linear forwards !important; }
+@keyframes m-glide { from { transform: translate3d(-1.2%, 0, 0) scale(1.09); } to { transform: translate3d(1.2%, 0, 0) scale(1.04); } }
+.m-hero__slide { filter: none !important; will-change: transform, opacity; }

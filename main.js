@@ -586,19 +586,23 @@
     layers.forEach(function (im) { im.alt = ""; im.decoding = "async"; hs.appendChild(im); });
     var hIdx = 0, hCur = 0, hTimer = null, hVisible = true;
     var showSlide = function () {
-      var item = HERO[hIdx % HERO.length], next = layers[1 - hCur], pre = new Image();
-      pre.onload = function () {
-        next.src = pre.src; next.style.objectPosition = item[1];
-        next.classList.remove("is-on"); void next.offsetWidth; next.classList.add("is-on");
-        layers[hCur].classList.remove("is-on"); hCur = 1 - hCur;
+      var item = HERO[hIdx % HERO.length], next = layers[1 - hCur];
+      var swap = function () {
+        next.style.objectPosition = item[1];
+        next.classList.remove("is-kb"); void next.offsetWidth;
+        requestAnimationFrame(function () {
+          next.classList.add("is-kb", "is-on");
+          layers[hCur].classList.remove("is-on"); hCur = 1 - hCur;
+        });
         var after = HERO[(hIdx + 1) % HERO.length]; (new Image()).src = "assets/img/" + after[0];
         hIdx++;
       };
-      pre.src = "assets/img/" + item[0];
+      next.src = "assets/img/" + item[0];
+      if (next.decode) next.decode().then(swap, swap); else next.onload = swap;
     };
     var startHero = function () {
       showSlide();
-      hTimer = setInterval(function () { if (hVisible && !document.hidden) showSlide(); }, 5200);
+      hTimer = setInterval(function () { if (hVisible && !document.hidden) showSlide(); }, 6500);
       if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { hVisible = en[0].isIntersecting; }).observe(hs);
     };
     if (document.readyState === "complete") setTimeout(startHero, 200);
