@@ -1397,3 +1397,4 @@ a.md-item:hover { color: var(--blue); }
 .m-ig__item a:hover video { filter: saturate(.9) contrast(1.04); transform: scale(1.05); }
 .m-ig__item img[src*="ig-22"], .m-ig__item img[src*="ig-23"] { object-position: 50% 62%; }
 .m-ig__item img[src*="ig-21"], .m-ig__item img[src*="ig-29"], .m-ig__item img[src*="ig-27"], .m-ig__item img[src*="ig-30"], .m-ig__item img[src*="ig-34"], .m-ig__item img[src*="ig-31"] { object-position: 50% 25%; }
+.m-ig__item img[src*="ig-21"] { object-position: 50% 100% !important; }
